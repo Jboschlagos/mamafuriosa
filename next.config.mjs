@@ -14,9 +14,14 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
-        pathname: "/e2dsl0ca/**",
+        pathname: "/tu_cloud_name/**",
       },
     ],
+  },
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "16mb", // 3 fotos de hasta 5 MB + datos del formulario
+    },
   },
 };
 
