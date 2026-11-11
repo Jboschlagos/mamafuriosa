@@ -12,14 +12,14 @@ export default async function LoginPage({ searchParams }) {
 
       <h1 className="mb-4 text-3xl">Acceso privado</h1>
 
-      <p className="mb-8 text-gray-700">
+      <p className="mb-8 text-carbon/70">
         Ingresa para administrar los productos de la Tienda.
       </p>
 
       {hasError && (
         <p
           role="alert"
-          className="mb-5 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-800"
+          className="mb-5 rounded border border-rojo/40 bg-rojo/5 p-3 text-sm text-rojo"
         >
           El correo o la contraseña son incorrectos.
         </p>
@@ -36,7 +36,7 @@ export default async function LoginPage({ searchParams }) {
             type="email"
             autoComplete="username"
             required
-            className="w-full rounded border border-gray-400 bg-white p-3"
+            className="w-full rounded border border-gris-calido bg-white p-3"
           />
         </div>
 
@@ -50,7 +50,7 @@ export default async function LoginPage({ searchParams }) {
             type="password"
             autoComplete="current-password"
             required
-            className="w-full rounded border border-gray-400 bg-white p-3"
+            className="w-full rounded border border-gris-calido bg-white p-3"
           />
         </div>
 

@@ -17,7 +17,7 @@ export default async function AdminTiendaPage() {
 
       <h1 className="mb-4">Administrar Tienda</h1>
 
-      <p className="mb-8 text-gray-700">
+      <p className="mb-8 text-carbon/70">
         Acceso autorizado. Aquí gestionaremos los productos publicados y las
         propuestas pendientes de aprobación.
       </p>

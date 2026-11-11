@@ -4,6 +4,12 @@ import { useState } from "react";
 import { nombreComuna, nombreProvincia } from "@/lib/lugares";
 import MapaRegionesCarga from "@/components/MapaRegionesCarga";
 
+// Usa la columna region; si viene vacía, la deduce de los 2 primeros dígitos del código de comuna
+function regionDeOferta(oferta) {
+  if (oferta.region) return String(oferta.region).padStart(2, "0");
+  return String(oferta.comuna).padStart(5, "0").slice(0, 2);
+}
+
 export default function ComunidadExplorador({ ofertas }) {
   const [regionSeleccionada, setRegionSeleccionada] = useState(null);
   const [nombreRegionSeleccionada, setNombreRegionSeleccionada] = useState("");
@@ -20,15 +26,11 @@ export default function ComunidadExplorador({ ofertas }) {
   }
 
   const ofertasFiltradas = regionSeleccionada
-    ? ofertas.filter(
-        (oferta) =>
-          String(oferta.comuna).padStart(5, "0").slice(0, 2) ===
-          regionSeleccionada,
-      )
+    ? ofertas.filter((oferta) => regionDeOferta(oferta) === regionSeleccionada)
     : ofertas;
 
   return (
-    <div className="mt-6 grid gap-6 md:grid-cols-[2fr_3fr] md:items-start">
+    <div className="mt-8 grid gap-6 md:grid-cols-[2fr_3fr] md:items-start">
       <section className="overflow-hidden rounded-xl border border-gris-calido bg-surface">
         <div className="border-b border-gris-calido p-4">
           <h2 className="text-lg">Explora por región</h2>
@@ -96,6 +98,12 @@ export default function ComunidadExplorador({ ofertas }) {
                       {nombreProvincia(oferta.provincia)}
                     </span>
                   </p>
+
+                  {oferta.modalidad && (
+                    <p className="mt-1 text-xs font-semibold capitalize text-carbon/65">
+                      {oferta.modalidad}
+                    </p>
+                  )}
                 </article>
               </li>
             ))}

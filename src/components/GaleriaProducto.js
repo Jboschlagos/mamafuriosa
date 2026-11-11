@@ -8,13 +8,13 @@ export default function GaleriaProducto({ fotos, nombre }) {
 
   // Sin fotos: cuadro gris
   if (fotos.length === 0) {
-    return <div className="aspect-square bg-gray-200" />;
+    return <div className="aspect-square bg-gris-calido" />;
   }
 
   return (
     <div>
       {/* Foto grande */}
-      <div className="relative aspect-square bg-gray-200">
+      <div className="relative aspect-square bg-gris-calido">
         <Image
           src={fotos[activa]}
           alt={nombre}
@@ -34,7 +34,7 @@ export default function GaleriaProducto({ fotos, nombre }) {
               onClick={() => setActiva(i)}
               aria-label={`Ver foto ${i + 1}`}
               aria-current={i === activa}
-              className={`relative aspect-square bg-gray-200 ${
+              className={`relative aspect-square bg-gris-calido ${
                 i === activa
                   ? "ring-2 ring-carbon"
                   : "opacity-70 hover:opacity-100"

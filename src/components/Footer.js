@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="flex flex-col gap-3">
             <Link
               href="/"
-              className="w-fit text-xl font-bold tracking-tight transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
+              className="w-fit font-titulo text-xl tracking-tight transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               Mamá Furiosa
             </Link>

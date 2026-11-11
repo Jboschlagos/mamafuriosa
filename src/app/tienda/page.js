@@ -23,9 +23,10 @@ export default async function Tienda({ searchParams }) {
         antetitulo="Tienda"
         titulo="Hecho por nosotras"
         bajada="Libros, ropa y talleres creados por mujeres y madres de la comunidad."
-      >
-        <FiltroCategorias categorias={categorias} seleccionada={categoriaId} />
-      </EncabezadoSeccion>
+        accion={
+          <FiltroCategorias categorias={categorias} seleccionada={categoriaId} />
+        }
+      />
 
       {productos.length === 0 ? (
         <p className="mt-8 text-carbon/70">

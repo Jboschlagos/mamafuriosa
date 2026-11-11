@@ -1,6 +1,6 @@
 export default function FiltroCategorias({ categorias, seleccionada }) {
   return (
-    <form method="get" className="mt-8 flex gap-2">
+    <form method="get" className="flex gap-2 md:w-80">
       <label htmlFor="categoria" className="sr-only">
         Categoría
       </label>

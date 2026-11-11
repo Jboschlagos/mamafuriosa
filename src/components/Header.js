@@ -10,7 +10,7 @@ export default function Header() {
         <Link
           href="/"
           aria-label="Mamá Furiosa, ir al inicio"
-          className="shrink-0 font-titulo text-xl font-bold tracking-tight text-carbon transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="shrink-0 font-titulo text-xl tracking-tight text-carbon transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Mamá Furiosa
         </Link>

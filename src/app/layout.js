@@ -1,7 +1,7 @@
 import { Inter, Archivo_Black } from "next/font/google";
 import "./globals.css";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -15,8 +15,9 @@ const archivoBlack = Archivo_Black({
 });
 
 export const metadata = {
-  title: "Mama Furiosa app",
-  description: "en construccion",
+  title: "Mamá Furiosa",
+  description:
+    "Reflexiones, información y una comunidad de mujeres que se acompaña.",
 };
 
 export default function RootLayout({ children }) {
@@ -26,12 +27,12 @@ export default function RootLayout({ children }) {
       className={`${inter.variable} ${archivoBlack.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-  <Header />
-  <main className="mx-auto w-full max-w-[1200px] flex-1 p-4 md:p-8">
-    {children}
-  </main>
-  <Footer />
-</body>
+        <Header />
+        <main className="mx-auto w-full max-w-[1200px] flex-1 p-4 md:p-8">
+          {children}
+        </main>
+        <Footer />
+      </body>
     </html>
   );
 }

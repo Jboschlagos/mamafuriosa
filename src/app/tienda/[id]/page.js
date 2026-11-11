@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import { obtenerProductoPorId } from "@/lib/productos";
 import { formatearPrecio } from "@/lib/formato";
+import { esFotoValida } from "@/lib/fotos";
 import GaleriaProducto from "@/components/GaleriaProducto";
+import BotonesContacto from "@/components/BotonesContacto";
 
 export const revalidate = 600;
 
@@ -14,9 +16,10 @@ export default async function DetalleProducto({ params }) {
 
   const producto = await obtenerProductoPorId(id);
   if (!producto) notFound();
-  // Juntamos las 3 fotos en una lista, sin las que están vacías
+
+  // Juntamos las 3 fotos en una lista, solo las válidas
   const fotos = [producto.foto_1, producto.foto_2, producto.foto_3].filter(
-    Boolean,
+    esFotoValida,
   );
 
   return (
@@ -30,7 +33,7 @@ export default async function DetalleProducto({ params }) {
           </p>
         )}
 
-        <h1 className="mt-2 font-titulo text-3xl leading-tight md:text-4xl">
+        <h1 className="mt-2 text-3xl leading-tight md:text-4xl">
           {producto.nombre}
         </h1>
 
@@ -51,6 +54,13 @@ export default async function DetalleProducto({ params }) {
             {producto.descripcion}
           </p>
         )}
+
+        {/* Siguen visibles aunque esté agotado (decisión del proyecto) */}
+        <BotonesContacto
+          whatsapp={producto.whatsapp}
+          instagram={producto.instagram}
+          mensaje={`Hola, vi "${producto.nombre}" en Mamá Furiosa y me interesa.`}
+        />
       </div>
     </div>
   );

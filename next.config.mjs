@@ -14,7 +14,10 @@ const nextConfig = {
       {
         protocol: "https",
         hostname: "res.cloudinary.com",
-        pathname: "/tu_cloud_name/**",
+        // Solo fotos de nuestra cuenta (CLOUDINARY_CLOUD_NAME en .env.local / Render)
+        pathname: process.env.CLOUDINARY_CLOUD_NAME
+          ? `/${process.env.CLOUDINARY_CLOUD_NAME}/**`
+          : "/**",
       },
     ],
   },
